@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift Wrapping Ribbon Picker</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f0f5;
+    color: #333;
+}
+
+header {
+    background: #58345f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 27px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000018;
+}
+
+h2 {
+    color: #58345f;
+    text-align: center;
+}
+
+.content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-around;
+}
+
+.panel {
+    flex: 1;
+    min-width: 260px;
+    padding: 20px;
+    background: #faf7fb;
+    border-radius: 10px;
+}
+
+.color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.swatch {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid white;
+    outline: 1px solid #aaa;
+    cursor: pointer;
+}
+
+.swatch.selected {
+    outline: 3px solid #58345f;
+    transform: scale(1.1);
+}
+
+.ribbon-options {
+    display: grid;
+    gap: 12px;
+}
+
+.ribbon-options button {
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #e8d9ec;
+    color: #58345f;
+    font-weight: bold;
+}
+
+.ribbon-options button.active {
+    background: #58345f;
+    color: white;
+}
+
+.preview {
+    min-height: 330px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f0eaf2;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.gift {
+    position: relative;
+    width: 180px;
+    height: 155px;
+    background: #e7b8a0;
+    border: 2px solid #c8957d;
+    margin-top: 65px;
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 25px;
+    background: #d59e83;
+    top: -25px;
+    left: 0;
+}
+
+.ribbon-vertical {
+    position: absolute;
+    width: 30px;
+    height: 100%;
+    background: #b52d58;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.ribbon-horizontal {
+    position: absolute;
+    height: 25px;
+    width: 100%;
+    background: #b52d58;
+    top: 35%;
+}
+
+.bow {
+    position: absolute;
+    width: 75px;
+    height: 35px;
+    border: 10px solid #b52d58;
+    border-radius: 50%;
+    top: -70px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.bow::after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #b52d58;
+    top: -5px;
+    left: 15px;
+}
+
+.details {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #58345f;
+}
+
+button.reset {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 30px;
+    background: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+@media(max-width:600px) {
+    .container {
+        margin: 12px;
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>GIFT WRAPPING RIBBON PICKER</h1>
+    <p>Choose beautiful ribbon colors for your gift</p>
+</header>
+
+<div class="container">
+
+    <h2>Customize Your Gift</h2>
+
+    <div class="content">
+
+        <div class="panel">
+            <h3>Select Ribbon Color</h3>
+
+            <div class="color-options">
+                <button class="swatch selected"
+                    style="background:#b52d58"
+                    data-color="#b52d58"
+                    aria-label="Red"></button>
+
+                <button class="swatch"
+                    style="background:#2878c7"
+                    data-color="#2878c7"
+                    aria-label="Blue"></button>
+
+                <button class="swatch"
+                    style="background:#249b68"
+                    data-color="#249b68"
+                    aria-label="Green"></button>
+
+                <button class="swatch"
+                    style="background:#e4ae28"
+                    data-color="#e4ae28"
+                    aria-label="Yellow"></button>
+
+                <button class="swatch"
+                    style="background:#8e44ad"
+                    data-color="#8e44ad"
+                    aria-label="Purple"></button>
+
+                <button class="swatch"
+                    style="background:#ec78a7"
+                    data-color="#ec78a7"
+                    aria-label="Pink"></button>
+            </div>
+
+            <h3>Choose Ribbon Style</h3>
+
+            <div class="ribbon-options">
+                <button class="active" data-style="classic">
+                    Classic Ribbon
+                </button>
+
+                <button data-style="double">
+                    Double Ribbon
+                </button>
+
+                <button data-style="bow">
+                    Decorative Bow
+                </button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3 style="text-align:center">
+                Gift Preview
+            </h3>
+
+            <div class="preview">
+
+                <div class="gift" id="gift">
+                    <div class="ribbon-vertical"
+                         id="vertical"></div>
+
+                    <div class="ribbon-horizontal"
+                         id="horizontal"></div>
+
+                    <div class="bow" id="bow"></div>
+                </div>
+
+                <div class="details" id="details">
+                    Color: Red | Style: Classic
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <button class="reset" id="reset">
+        RESET DESIGN
+    </button>
+
+</div>
+
+<script>
+let selectedColor = "#b52d58";
+let selectedStyle = "classic";
+
+const swatches = document.querySelectorAll(".swatch");
+const styleButtons = document.querySelectorAll(
+    ".ribbon-options button"
+);
+
+const vertical = document.getElementById("vertical");
+const horizontal = document.getElementById("horizontal");
+const bow = document.getElementById("bow");
+const details = document.getElementById("details");
+
+function updatePreview() {
+
+    vertical.style.backgroundColor = selectedColor;
+    horizontal.style.backgroundColor = selectedColor;
+    bow.style.borderColor = selectedColor;
+    bow.style.backgroundColor = "transparent";
+
+    if (selectedStyle === "classic") {
+        vertical.style.display = "block";
+        horizontal.style.display = "block";
+        bow.style.display = "none";
+    }
+
+    else if (selectedStyle === "double") {
+        vertical.style.display = "block";
+        horizontal.style.display = "block";
+        vertical.style.width = "45px";
+        horizontal.style.height = "40px";
+        bow.style.display = "none";
+    }
+
+    else if (selectedStyle === "bow") {
+        vertical.style.display = "none";
+        horizontal.style.display = "none";
+        bow.style.display = "block";
+    }
+
+    details.textContent =
+        "Color: " + selectedColor +
+        " | Style: " + selectedStyle;
+}
+
+swatches.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedColor = button.dataset.color;
+
+        swatches.forEach(item =>
+            item.classList.remove("selected")
+        );
+
+        button.classList.add("selected");
+
+        updatePreview();
+    });
+
+});
+
+styleButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedStyle = button.dataset.style;
+
+        styleButtons.forEach(item =>
+            item.classList.remove("active")
+        );
+
+        button.classList.add("active");
+
+        vertical.style.width = "30px";
+        horizontal.style.height = "25px";
+
+        updatePreview();
+    });
+
+});
+
+document.getElementById("reset").addEventListener(
+    "click", () => {
+
+        selectedColor = "#b52d58";
+        selectedStyle = "classic";
+
+        swatches.forEach(button => {
+            button.classList.remove("selected");
+
+            if (button.dataset.color === "#b52d58") {
+                button.classList.add("selected");
+            }
+        });
+
+        styleButtons.forEach(button => {
+            button.classList.remove("active");
+
+            if (button.dataset.style === "classic") {
+                button.classList.add("active");
+            }
+        });
+
+        vertical.style.width = "30px";
+        horizontal.style.height = "25px";
+
+        updatePreview();
+    }
+);
+
+updatePreview();
+</script>
+
+</body>
+</html>
